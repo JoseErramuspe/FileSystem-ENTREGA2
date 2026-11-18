@@ -186,7 +186,7 @@ insert = \e l -> case l of {
 
 insertSort :: [FS] -> [FS]
 insertSort = \l -> case l of {
-	[] -> []
+	[] -> [];
 	f:fs -> insert f (insertSort fs)
 }
 -------
