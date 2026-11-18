@@ -167,8 +167,28 @@ borrar = \n t -> case t of {
 ----
 -- 11
 ordenar :: FS-> FS
-ordenar = undefined
+ordenar = \t -> case t of {
+  A (nom, ext) -> A (nom, ext);
+  C nom l -> case l of {
+    [] -> C nom [];
+    f:fs -> C nom (insertSort(map ordenar (f:fs)))
+  }
+}
 
+insert :: FS -> [FS] -> [FS]
+insert = \e l -> case l of {
+  [] -> [e];
+	f:fs -> case nombre e <= nombre f of {
+		True -> e:(f:fs);
+		False -> f:insert e fs
+  }
+}
+
+insertSort :: [FS] -> [FS]
+insertSort = \l -> case l of {
+	[] -> []
+	f:fs -> insert f (insertSort fs)
+}
 -------
 --FIN--
 -------
